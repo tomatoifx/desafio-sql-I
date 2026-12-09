@@ -1,0 +1,32 @@
+
+-- CADASTRAR CLIENTES
+INSERT INTO Cliente (nome, email, telefone)
+VALUES
+('João Silva', 'joao@email.com', '11999999999'),
+('Maria Souza', 'maria@email.com', '11888888888');
+
+-- CADASTRAR RESPONSÁVEIS
+INSERT INTO Responsavel (nome, email)
+VALUES
+('Carlos Santos', 'carlos@empresa.com'),
+('Ana Oliveira', 'ana@empresa.com');
+
+-- CADASTRAR PEDIDOS
+INSERT INTO Pedido (descricao, id_cliente)
+VALUES
+('Problema no computador', 1),
+('Solicitação de instalação de software', 2);
+
+-- ASSOCIAR RESPONSÁVEIS AOS PEDIDOS
+INSERT INTO Pedido_Responsavel
+(id_pedido, id_responsavel)
+VALUES
+(1, 1),
+(1, 2),
+(2, 1);
+
+-- CADASTRAR ORDENS DE SERVIÇO
+INSERT INTO Ordem_Servico (descricao, id_pedido)
+VALUES
+('Verificar equipamento', 1),
+('Instalar software solicitado', 2);
