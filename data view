@@ -1,0 +1,23 @@
+
+SELECT
+    Cliente.nome AS Cliente,
+    Pedido.id_pedido AS Pedido,
+    Pedido.descricao AS Descricao_Pedido,
+    Responsavel.nome AS Responsavel,
+    Ordem_Servico.id_ordem AS Ordem_Servico,
+    Ordem_Servico.status AS Status_OS
+
+FROM Pedido
+
+INNER JOIN Cliente
+    ON Pedido.id_cliente = Cliente.id_cliente
+
+LEFT JOIN Pedido_Responsavel
+    ON Pedido.id_pedido = Pedido_Responsavel.id_pedido
+
+LEFT JOIN Responsavel
+    ON Pedido_Responsavel.id_responsavel =
+       Responsavel.id_responsavel
+
+LEFT JOIN Ordem_Servico
+    ON Pedido.id_pedido = Ordem_Servico.id_pedido;
